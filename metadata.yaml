@@ -1,0 +1,22 @@
+name: astrbot_plugin_points_center
+display_name: "积分中心"
+desc: "群积分玩法一体化：签到 / 补签、上下班打卡与工时榜、恋爱配对、友谊团队、积分申请与调整、积分明细与排行、兑换商店、回收商店、虚拟物品、补签卡、多奖池抽奖、每周全服周榜结算；所有玩法共用同一账户与同一份兑换商城，后台可视化配置与统计。"
+short_desc: "签到/打卡/恋爱/友谊/兑换/抽奖/周榜，共用一本账"
+version: v1.0.0
+author: "苏枕书"
+repo: ""
+astrbot_version: ">=4.24.0,<5"
+support_platforms:
+  - qq_official
+  - qq_official_webhook
+  - aiocqhttp
+  - telegram
+  - discord
+  - lark
+  - dingtalk
+tags:
+  - 积分
+  - 签到
+  - 打卡
+  - 抽奖
+  - 恋爱配对

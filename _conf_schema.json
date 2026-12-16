@@ -1,0 +1,211 @@
+{
+  "daily_points_cap": {
+    "description": "全局每日积分上限",
+    "type": "int",
+    "default": 50,
+    "hint": "签到/打卡等日常玩法合计每天最多拿这么多分；恋爱、友谊满勤大奖不受此限制"
+  },
+  "max_award_per_call": {
+    "description": "单次最多获得积分",
+    "type": "int",
+    "default": 15,
+    "hint": "每次发分的上限（签到、打卡都受此约束）。例如签到基础10+连签6+随机4=20，只会发这个上限的分数"
+  },
+  "group_families": {
+    "description": "手动家族配置",
+    "type": "string",
+    "default": "",
+    "hint": "JSON 数组：[{\"name\":\"示例家族\",\"groups\":[\"群号A\",\"群号B\"]}]；后台积分排行页的「家族设置」可直接编辑"
+  },
+  "family_exclude": {
+    "description": "隐藏的自动家族",
+    "type": "string",
+    "default": "",
+    "hint": "JSON 数组，列出不想自动聚合的家族名；后台「家族设置」里能隐藏/恢复"
+  },
+  "family_exclude_groups": {
+    "description": "移出自动家族的群",
+    "type": "string",
+    "default": "",
+    "hint": "JSON 数组，列出要从自动家族里单独拆出来的群号；后台「家族设置」里能移出/放回"
+  },
+  "isolated_groups": {
+    "description": "独立统计的群",
+    "type": "string",
+    "default": "",
+    "hint": "JSON 数组，列出要从全服拆出去的群号：这些群的积分榜、总览和周榜都单独计算，不混入全服"
+  },
+  "collect_members": {
+    "description": "自动收集群成员",
+    "type": "bool",
+    "default": true,
+    "hint": "任何人在群里发言就记进成员列表，后台「积分调整」「成员查询」能直接找到他，不用等他签到或申请积分"
+  },
+  "admin_ids": {
+    "description": "旧版管理员身份码（仅兼容）",
+    "type": "list",
+    "default": [],
+    "hint": "旧配置项，仅为兼容老版本保留；保存权限页时会自动同步成 UI 管理员名单。新配置请用 UI / QQ 管理员"
+  },
+  "ui_admin_ids": {
+    "description": "UI 管理员身份码（最高权限）",
+    "type": "list",
+    "default": [],
+    "hint": "最高权限，可在后台随意改分且不上积分榜。留空就是没有 UI 管理员；只有旧版本完全没这一项时才会读 admin_ids"
+  },
+  "qq_admin_ids": {
+    "description": "QQ 管理员身份码（群内管理）",
+    "type": "list",
+    "default": [],
+    "hint": "只能提交积分申请，可以正常上积分榜；同一个人不能同时占 UI 和 QQ 两种身份"
+  },
+  "sign_enable": {
+    "description": "启用每日签到",
+    "type": "bool",
+    "default": true
+  },
+  "sign_base": {
+    "description": "签到基础积分",
+    "type": "int",
+    "default": 10,
+    "hint": "每次签到固定获得的积分。受「单次最多获得积分」限制"
+  },
+  "sign_streak_bonus": {
+    "description": "连签每天额外加成",
+    "type": "int",
+    "default": 2,
+    "hint": "连续第 N 天额外获得 (N-1) × 该值，受单次上限约束；断签后连签归 1，只剩基础分"
+  },
+  "sign_bonus_cap": {
+    "description": "连签加成封顶",
+    "type": "int",
+    "default": 20
+  },
+  "sign_random_max": {
+    "description": "随机额外积分上限",
+    "type": "int",
+    "default": 5,
+    "hint": "每天随机 0 到该值之间，填 0 关闭随机"
+  },
+  "sign_replies": {
+    "description": "签到成功随机回复",
+    "type": "list",
+    "default": [],
+    "hint": "每行一条，随机挑一条作为成功提示；可用占位符 {name} {gained} {streak} {total_days} {points} {base} {streak_points} {lucky} {detail}。留空使用内置「签到成功，XX！」"
+  },
+  "makeup_cost": {
+    "description": "补签消耗积分",
+    "type": "int",
+    "default": 30,
+    "hint": "补签一次扣除的积分，填 0 表示禁止补签"
+  },
+  "shop_items": {
+    "description": "兑换商城（JSON）",
+    "type": "text",
+    "default": "{\"免禁言1次\": 200, \"设置称号一次\": 500}",
+    "hint": "格式 {\"物品名\": 积分价格}，留空则关闭兑换。所有玩法赚的分都在这里花",
+    "editor_mode": true,
+    "editor_language": "json"
+  },
+  "rank_size": {
+    "description": "排行榜显示人数",
+    "type": "int",
+    "default": 10
+  },
+  "clock_enable": {
+    "description": "启用上下班打卡",
+    "type": "bool",
+    "default": true
+  },
+  "clock_standard_hours": {
+    "description": "标准周工时（小时）",
+    "type": "int",
+    "default": 40,
+    "hint": "用于「工时」里算超出或还差多少"
+  },
+  "clock_points_per_hour": {
+    "description": "打卡积分：每满 1 小时加几分",
+    "type": "int",
+    "default": 2,
+    "hint": "下班结算，满 30 分钟按 1 小时进位；设为 0 关闭打卡积分"
+  },
+  "clock_points_daily_cap": {
+    "description": "打卡积分每天上限",
+    "type": "int",
+    "default": 10,
+    "hint": "当天从打卡来源获得的积分总和不超过这个数"
+  },
+  "couple_enable": {
+    "description": "启用恋爱配对",
+    "type": "bool",
+    "default": true
+  },
+  "couple_reward": {
+    "description": "恋爱满勤奖励积分",
+    "type": "int",
+    "default": 520,
+    "hint": "双方连续 30 天满勤，当天两人各得这么多分"
+  },
+  "couple_required_days": {
+    "description": "恋爱满勤天数",
+    "type": "int",
+    "default": 30,
+    "hint": "需连续签到满这么多天才发奖励；漏签清零重来"
+  },
+  "friend_enable": {
+    "description": "启用友谊签到",
+    "type": "bool",
+    "default": true
+  },
+  "friend_period_days": {
+    "description": "友谊签到满勤天数",
+    "type": "int",
+    "default": 30,
+    "hint": "团队成员每天全员签到，连续满这么多天发奖"
+  },
+  "ui_logo_data": {
+    "description": "侧边栏自定义图标（data URL，留空用默认「分」）",
+    "type": "string",
+    "default": ""
+  },
+  "rate_enable": {
+    "description": "启用指令频率限制与滥用处罚",
+    "type": "bool",
+    "default": true
+  },
+  "rate_per_min": {
+    "description": "每人每分钟最多可用的命令次数",
+    "type": "int",
+    "default": 10
+  },
+  "rate_window": {
+    "description": "统计窗口（秒）",
+    "type": "int",
+    "default": 60
+  },
+  "rate_default": {
+    "description": "每条指令默认每分钟上限",
+    "type": "int",
+    "default": 10
+  },
+  "rate_limits": {
+    "description": "单条指令单独上限，JSON：{\"签到\": 5, \"修炼\": 8}；没写的用默认值",
+    "type": "string",
+    "default": "{}"
+  },
+  "rate_ban_steps": {
+    "description": "递进封禁秒数，逗号分隔：第一次警告后 60,300,1800 表示依次封 1 分钟 / 5 分钟 / 30 分钟",
+    "type": "string",
+    "default": "0,60,300,1800"
+  },
+  "qq_appid": {
+    "description": "QQ 开放平台机器人 AppID（用于查询成员头像）",
+    "type": "string",
+    "default": ""
+  },
+  "qq_secret": {
+    "description": "QQ 开放平台机器人 AppSecret",
+    "type": "string",
+    "default": ""
+  }
+}
